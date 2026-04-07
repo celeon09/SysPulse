@@ -16,6 +16,7 @@ fn main() {
         components.refresh(false);
         let gpu = metrics::gpu::get_gpu_metrics(&gpu_vendor, &components);
         let cpu = metrics::cpu::get_cpu_metrics(&system, &components);
+        let ram = metrics::ram::get_ram_metrics(&system);
         execute!(std::io::stdout(), Clear(ClearType::All), MoveTo(0, 0)).unwrap();
         println!("CPU usage:       {:.1}%", cpu.usage);
         println!("CPU temperature: {:.1}°C", cpu.temperature);
@@ -29,5 +30,8 @@ fn main() {
         println!("GPU freq:      {}MHz", gpu.freq_gfx);
         println!("GPU fan:       {}RPM", gpu.fan_rpm);
         println!("Throttling:    {}", gpu.throttling);
-    }
+        println!("RAM total:     {:.1} GB", ram.total as f64 / 1024.0 / 1024.0 / 1024.0);
+        println!("RAM used:      {:.1} GB", ram.used as f64 / 1024.0 / 1024.0 / 1024.0);
+        
+    } 
 }
